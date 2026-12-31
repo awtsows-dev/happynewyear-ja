@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy New Year</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; overflow:hidden; background:#000025; font-family:Arial, sans-serif; }
+#langit { position:fixed; top:0; left:0; }
+#main { position:relative; height:100%; display:flex; flex-direction:column; align-items:center; padding:20px 10px 0; }
+h1 { color:#ffd700; font-size:15vw; line-height:1.1; text-align:center; }
+#gitna { flex:1; min-height:0; width:100%; max-width:400px; padding:12px 0; display:flex; justify-content:center; align-items:center; }
+@media (min-width:480px) { h1 { font-size:72px; } }
+#sulat { display:none; width:100%; align-self:stretch; min-height:0; -webkit-overflow-scrolling:touch; touch-action:pan-y; overflow-y:auto; background:#fff8e7; border:3px solid #c40000; border-radius:10px; padding:15px; line-height:1.6; color:#333; }
+#sulat p { margin-bottom:12px; }
+#baba { display:flex; align-items:flex-end; justify-content:center; gap:20px; height:36vh; flex-shrink:0; visibility:hidden; }
+#ampaw { visibility:hidden; text-align:center; color:#ffd700; font-weight:bold; }
+#ampaw p { font-size:17px; margin:4px 0; }
+#ampaw button { background:none; border:0; cursor:pointer; }
+#ampaw svg { display:block; width:auto; height:170px; max-height:24vh; }
+#bulaklak { height:42vh; width:auto; margin-bottom:-8vh; }
+</style>
+</head>
+<body>
+
+<canvas id="langit"></canvas>
+
+<div id="main">
+  <h1>HAPPY<br>NEW YEAR, JA:)</h1>
+
+  <div id="gitna">
+    <div id="ampaw">
+      <p>may sobre ka galing sa ‘kin, lol</p>
+      <button onclick="buksan()" aria-label="buksan ang ampaw">
+        <svg viewBox="0 0 120 180">
+          <rect x="3" y="3" width="114" height="174" rx="8" fill="#d10000" stroke="#ffd700" stroke-width="3"/>
+          <path d="M5 8Q60 75 115 8" fill="none" stroke="#ffd700" stroke-width="3"/>
+          <circle cx="60" cy="95" r="22" fill="#ffd700"/>
+          <text x="60" y="103" text-anchor="middle" font-size="22" fill="#d10000">福</text>
+        </svg>
+      </button>
+      <p><p></p>tap to open</p>
+    </div>
+    <div id="sulat">
+      <!-- dito palitan ang message -->
+      <p>uhm hello, ja. kilala mo naman ako siguro, ano? HAHAHA</p>
+      <p>teka, hindi ko alam kung paano magsimula HAHAHAHA</p>
+      <p>so uhm ito ang respond ko sa sinend mong link sa ‘kin, ang unfair naman ‘no kung hindi ako gagawa? lol.</p>
+      <p>so, nagsimula ito noong before mag booth na bs, dati wala lang talaga sa ‘kin ‘to e, tapos ano that random day ng july. I noticed na madalas na pagtingin ko sa ‘yo, hinahanap kita kapag nawawala ka sa paningin ko (ts supposed to be my line, inunahan mo ako). and palihim ako na natingin sa ‘yo</p>
+      <p>that‘s when I realized na nahuhulog na sa ako sa ‘yo nang dahan-dahan na dapat ay kaibigan lang. tapos simula noong araw na iyon, iba na pagtingin ko sa ‘yo HAHAHAHA. at sobrang halata ko na pala kahit ako hindi ko namalayan</p>
+      <p>tyaka alam mo ba na matagal ko ng pinagpaplanuhan ‘yung confession? HAHAHAHHAA hindi ko lang masabi kahit nasa dulo na nang dila ko, tyaka andiyan rin si jhaylord, breh. lala men, kasama siya sa pag-uwi ang ngala, gusto kitang solohin kaso hindi ko magawa - hev abi </p>
+      <p>tapos si jo dude, nahahalata niya ako, lol. todo deny naman ako kasi ayoko malaman nila, even emman na paulit-ulit akong tinanong pati si jea at ulep, lala men</p>
+      <p>tapos ano gawaan na ng booth, ayown so uhm, that day na nagseselos ako kay niel. okay bru I‘m sorry, dude. alam kong wala akong karapatan pero HHAHAHAHHAHAHAHAHA (nakakahiya, shet)</p>
+      <p>hindi ko inexpect na shet, nakakaselos pala ito, bakit pa ako sumama (he tryna ignore it), pero dw, aware naman akong para sa grades so fairs. pero ang saya sa bahay ni gold, lalo na ‘yung nagtipon-tipon kami para maglaro</p>
+      <p>alam mo ba na I was so sad nung nag de-deact ka? shet men, paano na ‘yung mga parinig ko sa notes? ikaw pa naman target audience non, kahit sa tiktok inunfollow mo ako, edi hindi mo na marinig lalo niyan ‘yung nga patama ko sa ‘yo? HAHAHHAHHAHA</p>
+      <p>pero guess what nung chineck ko fb friends ko andoon ka kaya ayon, lumipat na ako sa messenger lods. minuminutong may notes HAHAHAHHAHA, sensya</p>
+      <p>tapos ano everytime na hina-heart mo notes ko HAHAHAHAHA tuwang-tuwa ako lalo na sa messenger lmao</p>
+      <p>ayon lang, ja. thank you, the feelings are mutual, (straight up stealing ur )happy new year ulit:).  some of this or siguro kahit lahat ng nilalaman dito sinabi ko na, sana magustuhan mo ‘yung laman ng sobre pati na rin ‘yung gumawa HAHAHAHAHAHAH</p>
+    </div>
+  </div>
+
+  <div id="baba">
+    <canvas id="bulaklak" width="800" height="1100"></canvas>
+  </div>
+</div>
+
+<script>
+// fireworks
+var canvas = document.getElementById("langit");
+var ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+var kulay = ["yellow", "#1e90ff", "#00ff40", "#ff3399"];
+var rocket = [];
+var butil = [];
+var bilang = 0;
+
+function paputok() {
+  rocket.push({
+    x: Math.random() * canvas.width,
+    y: canvas.height,
+    taas: 60 + Math.random() * canvas.height * 0.35,
+    c: kulay[bilang % kulay.length]
+  });
+  bilang++;
+}
+
+function bilog(x, y, c) {
+  ctx.fillStyle = c;
+  ctx.beginPath();
+  ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function animate() {
+  ctx.fillStyle = "rgba(0, 0, 37, 0.2)";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  for (var i = rocket.length - 1; i >= 0; i--) {
+    var r = rocket[i];
+    r.y -= 9;
+    bilog(r.x, r.y, r.c);
+    if (r.y <= r.taas) {
+      for (var j = 0; j < 50; j++) {
+        var anggulo = Math.random() * Math.PI * 2;
+        var bilis = Math.random() * 4;
+        butil.push({ x: r.x, y: r.y, dx: Math.cos(anggulo) * bilis, dy: Math.sin(anggulo) * bilis, buhay: 60, c: r.c });
+      }
+      rocket.splice(i, 1);
+    }
+  }
+
+  for (var k = butil.length - 1; k >= 0; k--) {
+    var b = butil[k];
+    b.x += b.dx;
+    b.y += b.dy;
+    b.dy += 0.04;
+    b.buhay--;
+    bilog(b.x, b.y, b.c);
+    if (b.buhay <= 0) butil.splice(k, 1);
+  }
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+paputok();
+setInterval(paputok, 600);
+
+// lalabas ang ampaw at rosas after 5 seconds
+setTimeout(function () {
+  document.getElementById("baba").style.visibility = "visible";
+  document.getElementById("ampaw").style.visibility = "visible";
+}, 5000);
+
+var simulanRosas;
+
+function buksan() {
+  simulanRosas();
+  document.querySelector("h1").style.display = "none";
+  document.getElementById("sulat").style.display = "block";
+  document.getElementById("ampaw").style.display = "none";
+}
+
+// rosas
+function gumawa(id, open, tilt, curl, N){
+
+const g = document.getElementById(id).getContext('2d');
+
+// Tatlong tangkay
+g.strokeStyle = '#2f5d25'; g.lineWidth = 15; g.lineCap = 'round';
+function tangkay(x1,x2,y){ g.beginPath(); g.moveTo(x1,1060); g.quadraticCurveTo(x1,750,x2,y); g.stroke(); }
+
+// Dahon
+function dahon(x,y,angle){
+  g.save(); g.translate(x,y); g.rotate(angle);
+  const gr = g.createLinearGradient(0,-60,0,60);
+  gr.addColorStop(0,'#55923f'); gr.addColorStop(1,'#1d4519');
+  g.fillStyle = gr; g.beginPath(); g.moveTo(0,0);
+  g.quadraticCurveTo(80,-95,210,0); g.quadraticCurveTo(80,95,0,0); g.fill();
+  g.strokeStyle = '#9cc78a'; g.lineWidth = 2; g.beginPath(); g.moveTo(0,0); g.lineTo(190,0);
+  for(let p=45;p<150;p+=35){ g.moveTo(p,0); g.lineTo(p+30,-28); g.moveTo(p,0); g.lineTo(p+30,28); }
+  g.stroke(); g.restore();
+}
+
+// Sepal sa ilalim ng bulaklak
+function sepal(x,y){
+  g.fillStyle = '#35682a'; g.beginPath(); g.moveTo(x-30,y-40);
+  g.quadraticCurveTo(x-60,y+10,x-120,y+40); g.quadraticCurveTo(x-30,y+40,x,y);
+  g.quadraticCurveTo(x+30,y+40,x+120,y+40); g.quadraticCurveTo(x+60,y+10,x+30,y-40); g.fill();
+}
+
+// Bulaklak (mga talulot na maliliit na piraso, mabilis iguhit)
+var S = 480, G = 14;
+var L = [-0.45,0.6,0.66];
+
+// isang itsura ng rosas, depende kung gaano na kabuka
+function iguhit(open, curl){
+var off = document.createElement('canvas');
+off.width = off.height = S;
+var o = off.getContext('2d');
+
+function point(k,u,v){
+  var t = k/(N-1), op = open*Math.pow(t,1.7);
+  var V = v*(1 - 0.19*Math.pow(u,4) - 0.04*u*u);
+  var width = 0.3 + 0.7*Math.sqrt(Math.max(0, 1 - Math.pow(v,6.6)));
+  var A = k*2.39996 + u*(2.7-1.25*t)/2*width*(0.55 + 0.45*Math.min(1, V*2.5));
+  var len = 0.45 + 0.75*t;
+  var wave = 0.035*t*Math.sin(u*5 + k*1.7)*V*V;
+  var r = len*Math.sin(V*Math.PI/2)*(0.34+0.66*op + 0.1*V);
+  r = r*(1 - 0.22*(1-op)*Math.pow(V,3)) + curl*t*Math.pow(V,5)*0.22;
+  r = r*(1 + 0.05*u*u*t) + wave*0.5;
+  var z = len*Math.pow(V,1.6)*(1.05-0.72*op) - curl*t*Math.pow(V,6)*0.2 - 0.32*t + wave + 0.07*u*u*V*t;
+  var x = r*Math.cos(A), y = r*Math.sin(A);
+  var Y = y*Math.cos(tilt) + z*Math.sin(tilt);
+  return [(x/2.7+0.5)*S, (0.5-Y/2.7)*S, -y*Math.sin(tilt) + z*Math.cos(tilt), x, Y];
+}
+
+var piraso = [];
+for(var k=0;k<N;k++){
+  var t = k/(N-1), grid = [];
+  for(var j=0;j<=G;j++){
+    grid[j] = [];
+    for(var i=0;i<=G;i++) grid[j][i] = point(k, i/G*2-1, j/G);
+  }
+  for(j=0;j<G;j++) for(i=0;i<G;i++){
+    var p = grid[j][i], q = grid[j][i+1], w = grid[j+1][i+1], e = grid[j+1][i];
+    var ax=w[3]-p[3], ay=w[4]-p[4], az=w[2]-p[2], bx=e[3]-q[3], by=e[4]-q[4], bz=e[2]-q[2];
+    var nx=ay*bz-az*by, ny=az*bx-ax*bz, nz=ax*by-ay*bx;
+    var m = (nz<0?-1:1)*(Math.sqrt(nx*nx+ny*ny+nz*nz)||1);
+    var light = Math.max(0, (nx*L[0]+ny*L[1]+nz*L[2])/m);
+    var v = (j+0.5)/G;
+    var shade = (0.5+0.75*light)*(0.45+0.55*Math.min(1, v*0.85+t*0.3));
+    var rim = j===G-1 ? light : 0;
+    piraso.push({d:(p[2]+q[2]+w[2]+e[2])/4, pts:[p,q,w,e],
+      c:'rgb('+Math.min(255,196*shade+55*rim|0)+','+(8*shade+22*rim|0)+','+(30*shade+28*rim|0)+')'});
+  }
+}
+piraso.sort(function(a,b){ return a.d-b.d; });
+o.lineWidth = 1.2; o.lineJoin = 'round';
+piraso.forEach(function(f){
+  o.fillStyle = o.strokeStyle = f.c; o.beginPath(); o.moveTo(f.pts[0][0], f.pts[0][1]);
+  for(var n=1;n<4;n++) o.lineTo(f.pts[n][0], f.pts[n][1]);
+  o.closePath(); o.fill(); o.stroke();
+});
+
+return off;
+}
+
+// gawin muna ang mga frame habang naghihintay, isa-isa para hindi mag-lag
+var frames = [], DAMI = 24;
+function gawaFrame(){
+  var f = frames.length / (DAMI - 1);
+  frames.push(iguhit(0.05 + (open - 0.05) * f, curl * f));
+  if (frames.length < DAMI) setTimeout(gawaFrame, 30);
+}
+gawaFrame();
+
+function bahagi(t, simula, tagal){ return Math.max(0, Math.min(1, (t - simula) / tagal)); }
+function lambot(p){ return p * p * (3 - 2 * p); }
+
+function rosas(x, y, w, p){
+  if (p <= 0) return;
+  var laki = 0.3 + 0.7 * lambot(p);
+  var img = frames[Math.round(lambot(p) * (DAMI - 1))];
+  g.save();
+  g.globalAlpha = Math.min(1, p * 5);
+  g.translate(x, y + 30); g.scale(laki, laki); g.translate(-x, -y - 30);
+  sepal(x, y + w * 0.37);
+  g.drawImage(img, x - w/2, y - w/2, w, w);
+  g.restore();
+}
+
+var umpisa = null;
+function bukadkad(oras){
+  if (umpisa === null) umpisa = oras;
+  var t = (oras - umpisa) / 1000;
+  g.clearRect(0, 0, 800, 1100);
+
+  // tumutubo ang tangkay mula baba
+  var taas = 900 * lambot(bahagi(t, 0, 2));
+  g.save();
+  g.beginPath(); g.rect(0, 1100 - 40 - taas, 800, taas + 40); g.clip();
+  g.strokeStyle = '#2f5d25'; g.lineWidth = 15; g.lineCap = 'round';
+  tangkay(370,190,500); tangkay(400,400,260); tangkay(430,610,500);
+  g.restore();
+
+  // lumalaki ang dahon
+  function labas(x, y, angle, p){
+    if (p <= 0) return;
+    g.save(); g.translate(x, y); g.scale(p, p); g.translate(-x, -y);
+    dahon(x, y, angle);
+    g.restore();
+  }
+  var d1 = lambot(bahagi(t, 0.6, 1.5)), d2 = lambot(bahagi(t, 1.1, 1.5));
+  labas(380,860,-2.7,d1); labas(420,860,-0.45,d1); labas(385,700,-2.3,d2); labas(415,700,-0.85,d2);
+
+  // paisa-isang bumubukad
+  rosas(200,470,400, bahagi(t, 2.8, 4));
+  rosas(600,470,400, bahagi(t, 3.8, 4));
+  rosas(400,300,470, bahagi(t, 1.8, 4));
+
+  if (t < 8) requestAnimationFrame(bukadkad);
+}
+
+// magsisimula pag binuksan ang sobre
+function hintay(){
+  if (frames.length < DAMI) setTimeout(hintay, 100);
+  else requestAnimationFrame(bukadkad);
+}
+simulanRosas = hintay;
+}
+gumawa("bulaklak", 1.0, 0.7, 1.2, 34);
+</script>
+
+</body>
+</html>
